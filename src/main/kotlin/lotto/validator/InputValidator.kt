@@ -20,4 +20,9 @@ object InputValidator {
             ErrorMessage.INVALID_NUMBER_ARRANGE.toString()
         }
     }
+
+    fun validateBonusNumber(number: String) {
+        require(number.toIntOrNull() != null) { ErrorMessage.INVALID_FORMAT.toString() }
+        require(number.toInt() in 1..45) { ErrorMessage.INVALID_NUMBER_ARRANGE.toString() }
+    }
 }
