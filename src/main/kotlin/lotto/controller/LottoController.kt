@@ -4,6 +4,7 @@ import lotto.constant.message.InputMessage
 import lotto.service.LottoGenerator
 import lotto.validator.InputValidator
 import lotto.view.InputView
+import lotto.view.OutputView
 
 class LottoController {
 
@@ -26,5 +27,6 @@ class LottoController {
 
     private fun generateLotto(price: Int) {
         LottoGenerator.generateLotto(price)
+        OutputView.printGenerateNumbers(LottoGenerator.getGenerateNumbers())
     }
 }
