@@ -2,6 +2,8 @@ package lotto.validator
 
 import lotto.constant.message.ErrorMessage
 import lotto.constant.value.LottoSetting
+import lotto.model.LottoNumber
+import lotto.service.Lotto
 
 object InputValidator {
 
@@ -21,8 +23,9 @@ object InputValidator {
         }
     }
 
-    fun validateBonusNumber(number: String) {
+    fun validateBonusNumber(number: String, winningNumbers: LottoNumber) {
         require(number.toIntOrNull() != null) { ErrorMessage.INVALID_FORMAT.toString() }
         require(number.toInt() in 1..45) { ErrorMessage.INVALID_NUMBER_ARRANGE.toString() }
+        require(!winningNumbers.numbers.contains(number.toInt())) { ErrorMessage.INVALID_BONUS_NUMBER.toString() }
     }
 }

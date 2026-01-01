@@ -17,7 +17,7 @@ class LottoController {
         generateLotto(price)
         val winningNumbers = inputWinningNumbers()
         val lotto = Lotto(winningNumbers.numbers)
-        val bonusNumber = inputBonusNumber()
+        val bonusNumber = inputBonusNumber(winningNumbers)
         val result = calculateNumber(LottoGenerator.getGenerateNumbers(), bonusNumber, lotto)
         calculateMoney(result, price)
     }
@@ -51,11 +51,11 @@ class LottoController {
         }
     }
 
-    private fun inputBonusNumber(): Int {
+    private fun inputBonusNumber(winningNumbers: LottoNumber): Int {
         while (true) {
             try {
                 val bonusNumber = InputView.inputValue(InputMessage.BONUS_NUMBERS.toString())
-                InputValidator.validateBonusNumber(bonusNumber)
+                InputValidator.validateBonusNumber(bonusNumber, winningNumbers)
                 return bonusNumber.toInt()
             } catch (e: IllegalArgumentException) {
                 println(e.message)
