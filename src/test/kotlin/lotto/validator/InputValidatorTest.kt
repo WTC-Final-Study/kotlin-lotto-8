@@ -5,7 +5,7 @@ import org.junit.jupiter.api.assertDoesNotThrow
 import org.junit.jupiter.api.assertThrows
 
 class InputValidatorTest {
-    
+
     @Test
     fun `금액이 숫자가 아니면 예외가 발생한다`() {
         val price = "24d"
