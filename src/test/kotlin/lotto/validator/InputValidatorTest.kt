@@ -69,4 +69,28 @@ class InputValidatorTest {
             InputValidator.validateWinningNumbers(numbers)
         }
     }
+
+    @Test
+    fun `보너스 번호가 문자로 입력되면 예외가 발생한다`() {
+        val number = "adsadd"
+        assertThrows<IllegalArgumentException> {
+            InputValidator.validateBonusNumber(number)
+        }
+    }
+
+    @Test
+    fun `보너스 번호의 범위가 1-45를 벗어나면 예외가 발생한다`() {
+        val number = "56"
+        assertThrows<IllegalArgumentException> {
+            InputValidator.validateBonusNumber(number)
+        }
+    }
+
+    @Test
+    fun `보너스 번호가 제대로 입력되면 예외가 발생하지 않는다`() {
+        val number = "10"
+        assertDoesNotThrow {
+            InputValidator.validateBonusNumber(number)
+        }
+    }
 }
