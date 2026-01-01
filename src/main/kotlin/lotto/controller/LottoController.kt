@@ -36,7 +36,9 @@ class LottoController {
         while (true) {
             try {
                 val numbers = InputView.inputValue(InputMessage.WINNING_NUMBERS.toString())
-            }catch (e: IllegalArgumentException) {
+                InputValidator.validateWinningNumbers(numbers)
+                return LottoNumber(numbers.split(",").map { it.toInt() })
+            } catch (e: IllegalArgumentException) {
                 println(e.message)
             }
         }

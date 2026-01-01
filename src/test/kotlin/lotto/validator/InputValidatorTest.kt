@@ -61,4 +61,12 @@ class InputValidatorTest {
             InputValidator.validateWinningNumbers(numbers)
         }
     }
+
+    @Test
+    fun `문자가 포함되면 예외가 발생한다`() {
+        val numbers = "a,2,3,500,4,3"
+        assertThrows<IllegalArgumentException> {
+            InputValidator.validateWinningNumbers(numbers)
+        }
+    }
 }
