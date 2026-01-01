@@ -65,5 +65,6 @@ class LottoController {
         bonusNumber: Int,
         lotto: Lotto) {
         val result = lotto.calculateLotto(lottos, bonusNumber)
+        OutputView.printResult(result)
     }
 }
