@@ -2,6 +2,7 @@ package lotto.controller
 
 import lotto.constant.message.InputMessage
 import lotto.model.LottoNumber
+import lotto.service.Lotto
 import lotto.service.LottoGenerator
 import lotto.validator.InputValidator
 import lotto.view.InputView
@@ -13,7 +14,9 @@ class LottoController {
         val price = inputPrice()
         generateLotto(price)
         val winningNumbers = inputWinningNumbers()
+        val lotto = Lotto(winningNumbers.numbers)
         val bonusNumber = inputBonusNumber()
+        calculateNumber(LottoGenerator.getGenerateNumbers(), bonusNumber, lotto)
     }
 
     private fun inputPrice(): Int {
@@ -55,5 +58,12 @@ class LottoController {
                 println(e.message)
             }
         }
+    }
+
+    private fun calculateNumber(
+        lottos: List<LottoNumber>,
+        bonusNumber: Int,
+        lotto: Lotto) {
+        val result = lotto.calculateLotto(lottos, bonusNumber)
     }
 }
