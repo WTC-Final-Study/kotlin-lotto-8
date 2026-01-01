@@ -31,4 +31,9 @@ object OutputView {
         println(OutputMessage.RANK_NO_BONUS.toString()
             .format(Rank.FIRST.count, decimal.format(Rank.FIRST.prize), result.first))
      }
+
+    fun printProfit(total: Int, buyPrice: Int) {
+        val profit = String.format("%.1f", total.toDouble()/buyPrice.toDouble()) + "%"
+        println(OutputMessage.PROFIT.toString().format(profit))
+    }
 }

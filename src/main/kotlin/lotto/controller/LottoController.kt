@@ -1,7 +1,9 @@
 package lotto.controller
 
 import lotto.constant.message.InputMessage
+import lotto.constant.value.Rank
 import lotto.model.LottoNumber
+import lotto.model.Result
 import lotto.service.Lotto
 import lotto.service.LottoGenerator
 import lotto.validator.InputValidator
@@ -16,7 +18,8 @@ class LottoController {
         val winningNumbers = inputWinningNumbers()
         val lotto = Lotto(winningNumbers.numbers)
         val bonusNumber = inputBonusNumber()
-        calculateNumber(LottoGenerator.getGenerateNumbers(), bonusNumber, lotto)
+        val result = calculateNumber(LottoGenerator.getGenerateNumbers(), bonusNumber, lotto)
+        calculateMoney(result, price)
     }
 
     private fun inputPrice(): Int {
@@ -63,8 +66,18 @@ class LottoController {
     private fun calculateNumber(
         lottos: List<LottoNumber>,
         bonusNumber: Int,
-        lotto: Lotto) {
+        lotto: Lotto): Result {
         val result = lotto.calculateLotto(lottos, bonusNumber)
         OutputView.printResult(result)
+        return result
+    }
+
+    private fun calculateMoney(result: Result, buyPrice: Int) {
+        val total = result.first * Rank.FIRST.prize +
+                result.second * Rank.SECOND.prize +
+                result.third * Rank.THIRD.prize +
+                result.fourth * Rank.FOURTH.prize +
+                result.fifth * Rank.FIFTH.prize
+        OutputView.printProfit(total, buyPrice)
     }
 }
