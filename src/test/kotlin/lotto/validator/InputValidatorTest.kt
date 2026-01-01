@@ -1,5 +1,6 @@
 package lotto.validator
 
+import lotto.model.LottoNumber
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertDoesNotThrow
 import org.junit.jupiter.api.assertThrows
@@ -73,24 +74,27 @@ class InputValidatorTest {
     @Test
     fun `보너스 번호가 문자로 입력되면 예외가 발생한다`() {
         val number = "adsadd"
+        val winningNumbers = LottoNumber(listOf(1,2,3,4,5,6))
         assertThrows<IllegalArgumentException> {
-            InputValidator.validateBonusNumber(number)
+            InputValidator.validateBonusNumber(number, winningNumbers)
         }
     }
 
     @Test
     fun `보너스 번호의 범위가 1-45를 벗어나면 예외가 발생한다`() {
         val number = "56"
+        val winningNumbers = LottoNumber(listOf(1,2,3,4,5,6))
         assertThrows<IllegalArgumentException> {
-            InputValidator.validateBonusNumber(number)
+            InputValidator.validateBonusNumber(number, winningNumbers)
         }
     }
 
     @Test
     fun `보너스 번호가 제대로 입력되면 예외가 발생하지 않는다`() {
         val number = "10"
+        val winningNumbers = LottoNumber(listOf(1,2,3,4,5,6))
         assertDoesNotThrow {
-            InputValidator.validateBonusNumber(number)
+            InputValidator.validateBonusNumber(number, winningNumbers)
         }
     }
 }

@@ -33,7 +33,7 @@ object OutputView {
      }
 
     fun printProfit(total: Int, buyPrice: Int) {
-        val profit = String.format("%.1f", total.toDouble()/buyPrice.toDouble()) + "%"
+        val profit = String.format("%.1f", total.toDouble()/buyPrice.toDouble()*100) + "%"
         println(OutputMessage.PROFIT.toString().format(profit))
     }
 }

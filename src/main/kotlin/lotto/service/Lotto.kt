@@ -1,11 +1,13 @@
 package lotto.service
 
+import lotto.constant.message.ErrorMessage
 import lotto.model.LottoNumber
 import lotto.model.Result
 
 class Lotto(private val numbers: List<Int>) {
     init {
-        require(numbers.size == 6) { "[ERROR] 로또 번호는 6개여야 합니다." }
+        require(numbers.size == 6) { ErrorMessage.INVALID_NUMBERS_COUNT.toString() }
+        require(numbers.size == numbers.toSet().size) { ErrorMessage.INVALID_DUPLICATE_NUMBER.toString() }
     }
 
     fun calculateLotto(lottos: List<LottoNumber>, bonusNumber: Int): Result {
@@ -17,7 +19,7 @@ class Lotto(private val numbers: List<Int>) {
                 5 if isContainsBonusNumber(lotto, bonusNumber) -> result.second++
                 5 -> result.third++
                 4 -> result.fourth++
-                3 -> result.third++
+                3 -> result.fifth++
             }
         }
         return result

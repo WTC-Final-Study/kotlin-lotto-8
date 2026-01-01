@@ -17,6 +17,8 @@ object InputValidator {
         require(numbers.split(",").size == LottoSetting.NUMBER_COUNT.value) {
             ErrorMessage.INVALID_NUMBERS_COUNT.toString()
         }
+        require(numbers.split(",").size ==
+        numbers.split(",").toSet().size) { ErrorMessage.INVALID_DUPLICATE_NUMBER.toString() }
         require(numbers.split(",").map { it.toInt() }
             .all { it in 1..45 }) {
             ErrorMessage.INVALID_NUMBER_ARRANGE.toString()
