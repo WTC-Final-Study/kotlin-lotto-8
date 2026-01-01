@@ -1,4 +1,4 @@
-package lotto.message
+package lotto.constant.message
 
 enum class ErrorMessage(val text: String) {
     INVALID_FORMAT("숫자만 입력해 주세요."),
