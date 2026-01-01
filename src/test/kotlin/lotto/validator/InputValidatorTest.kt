@@ -29,4 +29,36 @@ class InputValidatorTest {
             InputValidator.validatePrice(price)
         }
     }
+
+    @Test
+    fun `입력된 당첨번호의 형식이 잘못되면 예외가 발생한다`() {
+        val numbers = "123467"
+        assertThrows<IllegalArgumentException> {
+            InputValidator.validateWinningNumbers(numbers)
+        }
+    }
+
+    @Test
+    fun `숫자의 개수가 6이 아니면 예외가 발생한다`() {
+        val numbers = "1,2,3,4,5"
+        assertThrows<IllegalArgumentException> {
+            InputValidator.validateWinningNumbers(numbers)
+        }
+    }
+
+    @Test
+    fun `숫자가 1-45 범위가 아니면 예외가 발생한다`() {
+        val numbers = "1,2,3,500,4,3"
+        assertThrows<IllegalArgumentException> {
+            InputValidator.validateWinningNumbers(numbers)
+        }
+    }
+
+    @Test
+    fun `숫자가 제대로 입력되면 예외가 발생하지 않는다`() {
+        val numbers = "1,2,3,4,5,6"
+        assertDoesNotThrow{
+            InputValidator.validateWinningNumbers(numbers)
+        }
+    }
 }
