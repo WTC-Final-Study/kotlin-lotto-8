@@ -30,4 +30,36 @@ class InputValidatorTest {
         }
     }
 
+    @Test
+    fun `당첨 번호에 문자가 포함되면 예외가 발생한다`() {
+        assertThrows<IllegalArgumentException> {
+            val input = "asd,42,1,3,4,5"
+            InputValidator.validateWinningNumbers(input)
+        }
+    }
+
+    @Test
+    fun `당첨 번호가 6개가 아니면 예외가 발생한다`() {
+        assertThrows<IllegalArgumentException> {
+            val input = "1,2,3,4,5"
+            InputValidator.validateWinningNumbers(input)
+        }
+    }
+
+    @Test
+    fun `당첨 번호가 중복되면 예외가 발생한다`() {
+        assertThrows<IllegalArgumentException> {
+            val input = "1,2,3,4,5,5"
+            InputValidator.validateWinningNumbers(input)
+        }
+    }
+
+    @Test
+    fun `당첨 번호가 정상적으로 입력되면 예외가 발생하지 않는다`() {
+        assertDoesNotThrow {
+            val input = "1,2,3,4,5,6"
+            InputValidator.validateWinningNumbers(input)
+        }
+    }
+
 }
