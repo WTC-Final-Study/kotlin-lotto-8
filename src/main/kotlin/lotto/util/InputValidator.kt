@@ -1,6 +1,6 @@
 package lotto.util
 
-import lotto.constant.ErrorMessage
+import lotto.constant.message.ErrorMessage
 
 object InputValidator {
 

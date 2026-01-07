@@ -1,7 +1,8 @@
 package lotto.controller
 
-import lotto.constant.ErrorMessage
-import lotto.constant.InputMessage
+import lotto.constant.message.ErrorMessage
+import lotto.constant.message.InputMessage
+import lotto.service.LottoGenerator
 import lotto.util.InputValidator
 import lotto.view.InputView
 
@@ -9,6 +10,7 @@ class LottoController {
 
     fun run() {
         val price = inputPrice()
+        generateLotto(price)
     }
 
     private fun inputPrice(): Int {
@@ -21,5 +23,9 @@ class LottoController {
                 println(ErrorMessage.INVALID_PRICE.toString())
             }
         }
+    }
+
+    private fun generateLotto(price: Int) {
+        LottoGenerator.generateLotto(price)
     }
 }
