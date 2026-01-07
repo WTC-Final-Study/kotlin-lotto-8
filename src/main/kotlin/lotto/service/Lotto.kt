@@ -34,6 +34,6 @@ class Lotto(private val numbers: List<Int>) {
         total += rank.third * RankInfo.THIRD.prize
         total += rank.fourth * RankInfo.FOURTH.prize
         total += rank.fifth * RankInfo.FIFTH.prize
-        return String.format("%.1f", total/price.toDouble())
+        return String.format("%.1f", total/price.toDouble() * 100)
     }
 }
