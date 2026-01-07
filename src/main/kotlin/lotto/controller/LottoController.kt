@@ -2,6 +2,7 @@ package lotto.controller
 
 import lotto.constant.message.ErrorMessage
 import lotto.constant.message.InputMessage
+import lotto.model.Rank
 import lotto.service.Lotto
 import lotto.service.LottoGenerator
 import lotto.util.InputValidator
@@ -16,7 +17,7 @@ class LottoController {
         OutputView.printGeneratedLotto(LottoGenerator.getGeneratedLotto())
         val lotto = inputWinningNumbers()
         val bonusNumber = inputBonusNumber(lotto.getWinningNumbers())
-        calcRank(lotto, bonusNumber)
+        printResult(lotto, bonusNumber)
     }
 
     private fun inputPrice(): Int {
@@ -59,8 +60,9 @@ class LottoController {
         }
     }
 
-    private fun calcRank(lotto: Lotto, bonusNumber: Int) {
+    private fun printResult(lotto: Lotto, bonusNumber: Int) {
         val rank = lotto.calculateRank(LottoGenerator.getGeneratedLotto(),
             bonusNumber)
+        OutputView.printResult(rank)
     }
 }
