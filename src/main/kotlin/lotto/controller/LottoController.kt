@@ -16,6 +16,7 @@ class LottoController {
         OutputView.printGeneratedLotto(LottoGenerator.getGeneratedLotto())
         val lotto = inputWinningNumbers()
         val bonusNumber = inputBonusNumber(lotto.getWinningNumbers())
+        calcRank(lotto, bonusNumber)
     }
 
     private fun inputPrice(): Int {
@@ -56,5 +57,10 @@ class LottoController {
                 println(e.message)
             }
         }
+    }
+
+    private fun calcRank(lotto: Lotto, bonusNumber: Int) {
+        val rank = lotto.calculateRank(LottoGenerator.getGeneratedLotto(),
+            bonusNumber)
     }
 }
