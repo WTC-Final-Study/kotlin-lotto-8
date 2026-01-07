@@ -1,5 +1,6 @@
 package lotto.service
 
+import lotto.constant.RankInfo
 import lotto.model.Rank
 
 class Lotto(private val numbers: List<Int>) {
@@ -26,4 +27,13 @@ class Lotto(private val numbers: List<Int>) {
         return rank
     }
 
+    fun calculateProfit(price: Int, rank: Rank): String {
+        var total = 0
+        total += rank.first * RankInfo.FIRST.prize
+        total += rank.second * RankInfo.SECOND.prize
+        total += rank.third * RankInfo.THIRD.prize
+        total += rank.fourth * RankInfo.FOURTH.prize
+        total += rank.fifth * RankInfo.FIFTH.prize
+        return String.format("%.1f", total/price.toDouble())
+    }
 }

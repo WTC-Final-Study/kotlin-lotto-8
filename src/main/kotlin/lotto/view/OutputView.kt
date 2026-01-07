@@ -23,6 +23,10 @@ object OutputView {
         printRankLine(RankInfo.FIRST, rank.first)
     }
 
+    fun printProfit(profit: String) {
+        println(OutputMessage.PROFIT.toString().format(profit))
+    }
+
     private fun printRankLine(rankInfo: RankInfo, count: Int) {
         val decimal = DecimalFormat("#,###")
         println(OutputMessage.RANK.toString().format(

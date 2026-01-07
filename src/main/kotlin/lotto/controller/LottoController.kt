@@ -17,7 +17,7 @@ class LottoController {
         OutputView.printGeneratedLotto(LottoGenerator.getGeneratedLotto())
         val lotto = inputWinningNumbers()
         val bonusNumber = inputBonusNumber(lotto.getWinningNumbers())
-        printResult(lotto, bonusNumber)
+        printResult(lotto, bonusNumber, price)
     }
 
     private fun inputPrice(): Int {
@@ -60,9 +60,11 @@ class LottoController {
         }
     }
 
-    private fun printResult(lotto: Lotto, bonusNumber: Int) {
+    private fun printResult(lotto: Lotto, bonusNumber: Int, price: Int) {
         val rank = lotto.calculateRank(LottoGenerator.getGeneratedLotto(),
             bonusNumber)
         OutputView.printResult(rank)
+        val profit = lotto.calculateProfit(price, rank)
+        OutputView.printProfit(profit)
     }
 }
