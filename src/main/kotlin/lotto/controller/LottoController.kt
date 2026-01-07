@@ -5,12 +5,14 @@ import lotto.constant.message.InputMessage
 import lotto.service.LottoGenerator
 import lotto.util.InputValidator
 import lotto.view.InputView
+import lotto.view.OutputView
 
 class LottoController {
 
     fun run() {
         val price = inputPrice()
         generateLotto(price)
+        OutputView.printGeneratedLotto(LottoGenerator.getGeneratedLotto())
     }
 
     private fun inputPrice(): Int {
