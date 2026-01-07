@@ -13,6 +13,7 @@ class LottoController {
         val price = inputPrice()
         generateLotto(price)
         OutputView.printGeneratedLotto(LottoGenerator.getGeneratedLotto())
+        inputWinningNumbers()
     }
 
     private fun inputPrice(): Int {
@@ -29,5 +30,10 @@ class LottoController {
 
     private fun generateLotto(price: Int) {
         LottoGenerator.generateLotto(price)
+    }
+
+    private fun inputWinningNumbers() {
+        val input = InputView.input(InputMessage.WINNING_NUMBERS.toString())
+
     }
 }
