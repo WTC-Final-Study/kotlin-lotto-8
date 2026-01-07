@@ -19,4 +19,13 @@ object InputValidator {
         }
         require(splitInput.size == splitInput.toSet().size) { ErrorMessage.NUMBER_DUPLICATE.toString() }
     }
+
+    fun validateBonusNumber(input: String, lotto: List<Int>) {
+        require(input.toIntOrNull() != null) { ErrorMessage.BONUS_NUMBER_FORMAT.toString() }
+        val bonusNumber = input.toInt()
+        require(bonusNumber in 1..45) { ErrorMessage.NUMBER_ARRANGE.toString() }
+        require(!lotto.contains(bonusNumber)) {
+            ErrorMessage.NUMBER_DUPLICATE.toString()
+        }
+    }
 }
