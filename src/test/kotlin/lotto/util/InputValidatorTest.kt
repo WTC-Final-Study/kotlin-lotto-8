@@ -62,4 +62,39 @@ class InputValidatorTest {
         }
     }
 
+    @Test
+    fun `보너스 번호가 문자이면 예외가 발생한다`() {
+        assertThrows<IllegalArgumentException> {
+            val input = "a"
+            val lotto = listOf(listOf(1,2,3,4,5,6))
+            InputValidator.validateBonusNumber(input, lotto)
+        }
+    }
+
+    @Test
+    fun `보너스 번호가 1,45 범위가 아니면 예외가 발생한다`() {
+        assertThrows<IllegalArgumentException> {
+            val input = "50"
+            val lotto = listOf(listOf(1,2,3,4,5,6))
+            InputValidator.validateBonusNumber(input, lotto)
+        }
+    }
+
+    @Test
+    fun `보너스 번호가 당첨 번호와 중복되면 예외가 발생한다`() {
+        assertThrows<IllegalArgumentException> {
+            val input = "4"
+            val lotto = listOf(listOf(1,2,3,4,5,6))
+            InputValidator.validateBonusNumber(input, lotto)
+        }
+    }
+
+    @Test
+    fun `보너스 번호가 정상 입력되면 예외가 발생하지 않는다`() {
+        assertDoesNotThrow {
+            val input = "17"
+            val lotto = listOf(listOf(1,2,3,4,5,6))
+            InputValidator.validateBonusNumber(input, lotto)
+        }
+    }
 }
